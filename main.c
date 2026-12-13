@@ -5,7 +5,7 @@
 实现红外避障
 */
 volatile int Count0,Count1,flag1,test=1/*黑线扫描次数标志位*/,test2=1,test3,IR_flag;
-volatile int Modle;//模式切换
+volatile int Modle,Status;//模式切换
 volatile int DutyR,DutyL;
 //volatile int PIN1,PIN2,PIN3,PIN4;//拨码开关四个脚的状态，第一位选择第几圈，二到三位选择状态*（第一位0时是第一圈，第一位1时是第三圈）
 /*
@@ -101,7 +101,7 @@ void main()//A点为起点
 	P1=0xff;//高阻状态输入
 	Delay(5);
 //检测编码器状态
-	PIN1=0;PIN2=0;PIN3=0;PIN4=0;//手动设置//第二圈第一种可能
+//	PIN1=0;PIN2=0;PIN3=0;PIN4=0;//手动设置//第二圈第一种可能
 	Modle=Modle_Init(PIN1,PIN2,PIN3,PIN4);//初始化模式
 //	Timer1Init();	
 //	Int1_Init();
@@ -123,10 +123,11 @@ void main()//A点为起点
 						_nop_();_nop_();_nop_();_nop_();_nop_();
 					if ((L1==1&&L0==1&&M==1&&R1==0)||(L1==1&&L0==1&&M==1&&R0==0&&R1==0))
 					{
+						Status=0;
 						Motor(0,0);
 						Delay(5);						
 						Motor(-5,6);
-						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(8);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
+						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(5);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
 
 						while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);
 					}
@@ -136,10 +137,11 @@ void main()//A点为起点
 					_nop_();_nop_();_nop_();_nop_();_nop_();	_nop_();
 					if (((L1==0&&M==1&&R0==1&&R1==1)||(L1==0&&L0==0&&M==1&&R0==1&&R1==1))&&test==1)
 					{
+						Status=1;
 						Motor(0,0);
 						Delay(5);						
 						Motor(6,-5);
-						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(8);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
+						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(5);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
 						while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);
 						test=0;//根据题目所示，只需要右转一次，防止T字路口误右转
 					}
@@ -153,8 +155,8 @@ void main()//A点为起点
 						switch(flag1)//从A点出发，遇到第一个黑线的时候左转，然后遇到第二次黑线的时候右转，遇到第三次黑线的时候右转
 						{
 							case 0:break;
-							case 1:Motor(0,0);Delay(5);Motor(-5,8);while(M==0);Motor(0,0);break;
-							case 2:Motor(0,0);Delay(5);Motor(8,-5);while(M==0);Motor(0,0);break;
+							case 1:Status=0;Motor(0,0);Delay(5);Motor(-5,8);while(M==0);Motor(0,0);break;
+							case 2:Status=1;Motor(0,0);Delay(5);Motor(8,-5);while(M==0);Motor(0,0);break;
 							case 3:Delay(2);break;
 //						case 3:while(L1==1&&L0==1&&M==1&&R0==1&&R1==1);break;
 							case 4:IN1=1;IN2=1;IN3=1;IN4=1;while(1);
@@ -173,11 +175,13 @@ void main()//A点为起点
                _nop_();_nop_();_nop_();_nop_();_nop_();_nop_();
 					if (((L1==1&&L0==1&&M==1&&R1==0)||(L1==1&&L0==1&&M==1&&R0==0&&R1==0))&&test2==1)
 					{	
+						test2=0;
+						Status=0;
 						Motor(0,0);
 						Delay(5);						
 						Motor(-5,6);
 
-						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(8);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
+						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(3);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
 
 						while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);
 
@@ -190,27 +194,28 @@ void main()//A点为起点
 
 						if ((L1==0&&L0==0&&M==1&&R0==1&&R1==1)&&test3==1)
 						{
+							Status=1;
 						Motor(0,0);
 						Delay(5);					
 					  Motor(6,-5);
 
-						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(8);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
+						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(3);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
 						while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);                                         
 
 							test3=0;
 						}
 					}
 					Xun();
-					if(L1==0&&L0==0&&M==0&&R0==0&&R1==0);//写了这个似乎能避免转弯的时候误扫描出线
+//					if(L1==0&&L0==0&&M==0&&R0==0&&R1==0);//写了这个似乎能避免转弯的时候误扫描出线
 					if(L1==1&&L0==1&&M==1&&R0==1&&R1==1)
-					{
+						{
 						flag1++;
-						flag1%=5;//小车在0、1、2、3态之间转化
+//						flag1%=5;//小车在0、1、2、3态之间转化
 						switch(flag1)//从A点出发，遇到第一个黑线的时候左转，然后遇到第二次黑线的时候右转，遇到第三次黑线的时候右转
 						{
 							case 0:break;
-							case 1:Motor(0,0);Delay(5);Motor(8,-5);while(M==0);test3=1;break;
-							case 2:Motor(0,0);Delay(5);Motor(-5,8);while(M==0);break;
+							case 1:Status=1;Motor(0,0);Delay(5);Motor(8,-5);while(M==0);test3=1;break;
+							case 2:Status=0;Motor(0,0);Delay(5);Motor(-5,8);while(M==0);break;
 						  case 3:Delay(2);break;
 							case 4:IN1=1;IN2=1;IN3=1;IN4=1;while(1);
 						}	
