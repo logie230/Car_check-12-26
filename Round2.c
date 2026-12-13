@@ -1,6 +1,7 @@
 #include "ALLHEAD.H"
 extern volatile int Modle,flag1,avoid=0;
 extern volatile int IR_flag;
+extern Status;
 void Int0_Init_edgedown(void)//红外
 {
 	IT0=1;//下降沿触发外部中断
@@ -27,19 +28,21 @@ void Round2(void)
 */
 					if (((L1==1&&L0==1&&M==1&&R1==0)||(L1==1&&L0==1&&M==1&&R0==0&&R1==0))&&test4==2&&avoid==0)
 					{
+						Status=0;
 						Motor(0,0);
 						Delay(5);
-						Motor(-7,7);
-						Delay(2);
+						Motor(-5,6);
+						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(3);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
 						while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);
 						Motor(0,0);
 					}
 					if (((L1==0&&M==1&&R0==1&&R1==1)||(L1==0&&L0==0&&M==1&&R0==1&&R1==1))&&test4==0&&avoid==0)
 					{
+						Status=1;
 						Motor(0,0);
 						Delay(5);
-						Motor(8,-8);
-						Delay(2);
+						Motor(6,-5);
+						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(3);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
 						while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);
 						Motor(0,0);
 						test4++;
@@ -49,15 +52,14 @@ void Round2(void)
 					if(L1==1&&L0==1&&M==1&&R0==1&&R1==1)
 					{
 						flag1++;
-						flag1%=6;
 						switch(flag1)
 						{
 							case 0:break;
-							case 1:Motor(0,0);Motor(-5,8);Delay(10);Motor(0,0);break;
+							case 1:Status=0;Motor(0,0);Delay(5);Motor(-5,8);while(M==0);Motor(0,0);break;
 							case 2:Delay(2);break;
 //						case 3:while(L1==1&&L0==1&&M==1&&R0==1&&R1==1);break;
-							case 3:test4++;Delay(2);break;
-							case 4:Motor(0,0);Motor(-5,8);Delay(12);Motor(0,0);avoid=1;break;			
+							case 3:Delay(2);test4++;break;
+							case 4:Status=0;Motor(0,0);Delay(5);Motor(-5,8);while(M==0);Motor(0,0);avoid=1;break;			
 							case 5:Delay(10);Motor(-3,8);Delay(11);Motor(5,5);Delay(5);IN1=1;IN2=1;IN3=1;IN4=1;while(1);
 						}
 					}				
@@ -72,33 +74,36 @@ void Round2(void)
 				if(L1==1&&L0==1&&M==1&&R0==1&&R1==1)
 					{
 						flag1++;
-						flag1%=6;
+
 						switch(flag1)
 						{
 							case 0:break;
-							case 1:Motor(0,0);Motor(-5,8);Delay(10);Motor(0,0);break;
+							case 1:Status=0;Motor(0,0);Delay(5);Motor(-5,8);while(M==0);Motor(0,0);break;
 							case 2:Delay(2);break;
-							case 3:Delay(2);break;
+//							case 3:Delay(2);break;
 							
-							case 4:Motor(0,0);Motor(8,-5);Delay(14);Motor(0,0);avoid=1;break;			
-							case 5:IN1=1;IN2=1;IN3=1;IN4=1;while(1);
+							case 3:Status=1;Motor(0,0);Delay(5);Motor(8,-5);while(M==0);Motor(0,0);break;			
+							case 4:Delay(10);Motor(8,-3);Delay(11);Motor(5,5);Delay(5);IN1=1;IN2=1;IN3=1;IN4=1;while(1);
 						}
 					}
-					if ((L1==1&&L0==1&&M==1&&R1==0)||(L1==1&&L0==1&&M==1&&R0==0&&R1==0)&&avoid==0)//左转、检测到左转先
+					if ((L1==1&&L0==1&&M==1&&R1==0)||(L1==1&&L0==1&&M==1&&R0==0&&R1==0)&&avoid==3)//左转、检测到左转先
 					{
 							_nop_();_nop_();_nop_();_nop_();_nop_();
-					if ((L1==1&&L0==1&&M==1&&R1==0)||(L1==1&&L0==1&&M==1&&R0==0&&R1==0)&&avoid==0)
+					if ((L1==1&&L0==1&&M==1&&R1==0)||(L1==1&&L0==1&&M==1&&R0==0&&R1==0)&&avoid==3)
 					{
 
 						if(test5==3)
 						{
+						Status=0;
 						Motor(0,0);
 							
-					Delay(5);
-						Motor(-7,7);
-						Delay(8);
+					  Delay(5);
+						Motor(-5,6);
+						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(3);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
+						while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);
 						Motor(0,0);
 							test5++;
+						avoid++;
 						}
 						else if (test5<5)
 						{
@@ -116,10 +121,12 @@ void Round2(void)
 						_nop_();_nop_();_nop_();_nop_();_nop_();
 						if (((L1==0&&M==1&&R0==1&&R1==1)||(L1==0&&L0==0&&M==1&&R0==1&&R1==1))&&(test4==0&&avoid==0))
 					  {
+							Status=1;
 						Motor(0,0);
-												Delay(5);
-						Motor(8,-8);
-						Delay(7);
+						Delay(5);
+						Motor(6,-5);
+						while((L1==1||L0==1||M==1||R0==1||R1==1)||(L1==0&&L0==0&&M==0&&R0==0&&R1==0)){if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){Delay(3);if(L1==0&&L0==0&&M==0&&R0==0&&R1==0){break;}}}
+						while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);
 						Motor(0,0);
 							test4++;
 						}
@@ -132,3 +139,5 @@ void Round2(void)
 		
 	}
 }
+
+//预计这个最后的delay会被定时器来代替
