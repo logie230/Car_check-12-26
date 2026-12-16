@@ -60,7 +60,7 @@ int Modle_Init(int p1,int p2,int p3,int p4)//初始化模式设定
 	{
 			Modle_init=8;
 	}
-		else if (p1==1&&p2==1&&p3==1&&p4==0)
+		else if (p1==1&&p2==1&&p3==1&&p4==1)
 	{
 			Modle_init=9;
 	}
