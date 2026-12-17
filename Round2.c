@@ -2,29 +2,29 @@
 extern volatile int Modle,flag1,avoid=0;
 extern volatile int IR_flag;
 extern Status;
-void Int0_Init_edgedown(void)//ºìÍâ
+void Int0_Init_edgedown(void)//çº¢å¤–
 {
-	IT0=1;//ÏÂ½µÑØ´¥·¢Íâ²¿ÖĞ¶Ï
-	EX0=1;//¿ªÆôÍâ²¿ÖĞ¶Ï0
-	EA=1;//ÔÊĞíÍâ²¿ÖĞ¶Ï
-	IE0=0;//ÇåÁã±êÖ¾Î»
-	PX0=1;//ÔÊĞí¿ªÆôÍâ²¿ÖĞ¶Ï0
+	IT0=1;//ä¸‹é™æ²¿è§¦å‘å¤–éƒ¨ä¸­æ–­
+	EX0=1;//å¼€å¯å¤–éƒ¨ä¸­æ–­0
+	EA=1;//å…è®¸å¤–éƒ¨ä¸­æ–­
+	IE0=0;//æ¸…é›¶æ ‡å¿—ä½
+	PX0=1;//å…è®¸å¼€å¯å¤–éƒ¨ä¸­æ–­0
 	
 }
-//ÓÒ×ªÒ»´ÎµÄÏŞÖÆÎ»
+//å³è½¬ä¸€æ¬¡çš„é™åˆ¶ä½
 void Round2(void)
 {
 //	IT0=1;
 	avoid =0;
 	IR_flag=1;
 	while(Modle>1)
-	{//¿ÉÒÔÔÚÕâÀï½øĞĞµÚ¶şÈ¦µÄ³õÊ¼»¯
+	{//å¯ä»¥åœ¨è¿™é‡Œè¿›è¡Œç¬¬äºŒåœˆçš„åˆå§‹åŒ–
 		volatile char test4=0,test5=0;
 		Int0_Init_edgedown();
 		while(Modle==2||Modle==3||Modle==4||Modle==5)
 		{
 /*
-Ê×ÏÈÔÚÑ­¼£µÄ»ù´¡ÉÏ¼ÓÈë×ó×ªÖ±½ÇµÚÒ»´ÎÏÈÆÁ±Î£¬µÚ¶ş´ÎÔÙÖ´ĞĞ			
+é¦–å…ˆåœ¨å¾ªè¿¹çš„åŸºç¡€ä¸ŠåŠ å…¥å·¦è½¬ç›´è§’ç¬¬ä¸€æ¬¡å…ˆå±è”½ï¼Œç¬¬äºŒæ¬¡å†æ‰§è¡Œ			
 */
 					if (((L1==1&&L0==1&&M==1&&R1==0)||(L1==1&&L0==1&&M==1&&R0==0&&R1==0))&&test4==2&&avoid==0)
 					{
@@ -66,7 +66,7 @@ void Round2(void)
 		}
 		
 		
-			while(Modle==6||Modle==7||Modle==8||Modle==9)//³éµ½6µãµÄÂ·Ïß
+			while(Modle==6||Modle==7||Modle==8||Modle==9)//æŠ½åˆ°6ç‚¹çš„è·¯çº¿
 		{
 
 			while(1)
@@ -80,12 +80,12 @@ void Round2(void)
 							case 0:break;
 							case 1:Status=0;Motor(0,0);Delay(5);Motor(-5,8);while(M==0);Motor(0,0);break;
 							case 2:Motor(7,7);Delay(2);break;
-							case 3:avoid=2;test5=0;Motor(7,7);Delay(2);break;
+							case 3:avoid=2;test5=0;Motor(7,7);Delay(2);break;//è®©ä»–è¿‡é»‘çº¿çš„æ—¶å€™ä¸è¦ä¹±è½¬
 							case 4:Status=1;Motor(0,0);Delay(5);Motor(8,-5);while(M==0);Motor(0,0);break;			
 							case 5:Delay(10);Motor(8,-3);Delay(11);Motor(5,5);Delay(5);IN1=1;IN2=1;IN3=1;IN4=1;while(1);
 						}
 					}
-					if (((L1==1&&L0==1&&M==1&&R0==0&&R1==0))&&avoid==2)//×ó×ª¡¢¼ì²âµ½×ó×ªÏÈ
+					if (((L1==1&&L0==1&&M==1&&R0==0&&R1==0))&&avoid==2)//å·¦è½¬ã€æ£€æµ‹åˆ°å·¦è½¬å…ˆ
 					{
 							_nop_();_nop_();_nop_();_nop_();_nop_();
 					if (((L1==1&&L0==1&&M==1&&R0==0&&R1==0))&&avoid==2)
@@ -112,7 +112,7 @@ void Round2(void)
 						}
 					}
 				}
-					if (((L1==0&&M==1&&R0==1&&R1==1)||(L1==0&&L0==0&&M==1&&R0==1&&R1==1))&&(test4==0&&avoid==0))//ÓÒ×ª
+					if (((L1==0&&M==1&&R0==1&&R1==1)||(L1==0&&L0==0&&M==1&&R0==1&&R1==1))&&(test4==0&&avoid==0))//å³è½¬
 					{
 						_nop_();_nop_();_nop_();_nop_();_nop_();
 						if (((L1==0&&M==1&&R0==1&&R1==1)||(L1==0&&L0==0&&M==1&&R0==1&&R1==1))&&(test4==0&&avoid==0))
@@ -141,4 +141,4 @@ void Round2(void)
 	}
 }
 
-//Ô¤¼ÆÕâ¸ö×îºóµÄdelay»á±»¶¨Ê±Æ÷À´´úÌæ
+//é¢„è®¡è¿™ä¸ªæœ€åçš„delayä¼šè¢«å®šæ—¶å™¨æ¥ä»£æ›¿
