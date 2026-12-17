@@ -85,7 +85,7 @@ void Int0_Init_low(void)//红外
 	EX0=1;//开启外部中断0
 	EA=1;//允许外部中断
 	IE0=0;//清零标志位
-	PX0=1;//允许开启外部中断0
+	PX0=0;//外部中断0设为低优先级（Timer1 舵机 PWM 为高优先级）
 	
 }
 //void Int1_Init(void)
@@ -106,7 +106,7 @@ void main()//A点为起点
 //检测编码器状态
 //	PIN1=0;PIN2=0;PIN3=0;PIN4=0;//手动设置//第二圈第一种可能
 	Modle=Modle_Init(PIN1,PIN2,PIN3,PIN4);//初始化模式
-//	Timer1Init();	
+	Servo_Init();		// 启动舵机 PWM（Timer1，默认 90°）
 //	Int1_Init();
 	Timer0Init();
 	flag1=0;
