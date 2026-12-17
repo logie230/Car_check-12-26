@@ -16,7 +16,7 @@ void Round2(void)
 {
 //	IT0=1;
 	avoid =0;
-	IR_flag=1;
+	IR_flag=0;	// 从 0 开始计：第 1 个事件 IR_flag=1（Int0 里先自加再判）
 	while(Modle>1)
 	{//可以在这里进行第二圈的初始化
 		volatile char test4=0,test5=0;
@@ -60,7 +60,7 @@ void Round2(void)
 //						case 3:while(L1==1&&L0==1&&M==1&&R0==1&&R1==1);break;
 							case 3:Delay(2);test4++;break;
 							case 4:Status=0;Motor(0,0);Delay(5);Motor(-5,8);while(M==0);Motor(0,0);avoid=1;break;			
-							case 5:Delay(10);Motor(-3,8);Delay(11);Motor(5,5);Delay(5);IN1=1;IN2=1;IN3=1;IN4=1;while(1);
+							case 5:Motor(7,7);Delay(2);break;		
 						}
 					}				
 		}
@@ -82,7 +82,7 @@ void Round2(void)
 							case 2:Motor(7,7);Delay(2);break;
 							case 3:avoid=2;test5=0;Motor(7,7);Delay(2);break;//让他过黑线的时候不要乱转
 							case 4:Status=1;Motor(0,0);Delay(5);Motor(8,-5);while(M==0);Motor(0,0);break;			
-							case 5:Delay(10);Motor(8,-3);Delay(11);Motor(5,5);Delay(5);IN1=1;IN2=1;IN3=1;IN4=1;while(1);
+							case 5:Motor(7,7);Delay(2);break;		
 						}
 					}
 					if (((L1==1&&L0==1&&M==1&&R0==0&&R1==0))&&avoid==2)//左转、检测到左转先

@@ -112,12 +112,13 @@ void main()//A点为起点
 	flag1=0;
 
 //  Modle=2;//调试用于固定为某个模式
+				Int0_Init_low();
 	Delay(10);//防止一开始的干扰、放车的时间
 	while(1)
 	{
 		while(Modle<2)
 		{
-			Int0_Init_low();
+
 		while(Modle==0)//A点为起点
 		{
 
@@ -254,26 +255,66 @@ void Timer0_Routine (void) interrupt 1//pwm，感觉可以优化成十挡的形�
 		ENA = 0;
 	}			
 }
+/* 第二圈：取球点停靠 = 刹车后等裁判拿走盒子再继续；放球区终点 = 刹车后一直停住 */
 void Int0_Routine(void) interrupt 0
 {
-		IR_flag++;
-		if (Modle == 0||Modle ==1)
+	IR_flag++;                       // 第 N 次扫到盒子（取球盒或放球区盒子）→ IR_flag = N（Round2 里初值置 0）
+	if (Modle == 0||Modle == 1)      // 第一圈：红外只做避障，直接刹停
+	{
+		IN1=1;IN2=1;IN3=1;IN4=1;
+	}
+	else                             // 第二圈：按模式在对应事件序号上停车
+	{
+		/*
+		 * 事件序号 = 第几次扫到盒子（右侧红外；1 个盒子 = 1 次事件，被取走后不再触发）
+		 * 放球区盒子在 A、D 之间：跑的过程中经过右端会扫到 1 次（只计数、不停），
+		 * 最后到终点再扫到 1 次（停住 = 终点）；其余取球点扫到后停住、等盒子被拿走再走。
+		 * Modle 2 = 125 : 取球 1,2,6；终点 7
+		 * Modle 3 = 135 : 取球 1,3,6；终点 7
+		 * Modle 4 = 245 : 取球 2,5,6；终点 7
+		 * Modle 5 = 345 : 取球 3,5,6；终点 7
+		 * Modle 6 = 126 : 取球 2,3,8；终点 9   （事件1=开局上中缝扫到6，路过；事件5=右端放球区盒子，路过；事件8=终点前再扫到6才停）
+		 * Modle 7 = 136 : 取球 2,4,8；终点 9
+		 * Modle 8 = 246 : 取球 3,6,8；终点 9   （没抽到1，外圈再经过1时多一个事件7）
+		 * Modle 9 = 346 : 取球 4,6,8；终点 9
+		 */
+		switch (Modle)
 		{
-      IN1=1;IN2=1;IN3=1;IN4=1;
-	  }
-		else	if (Modle == 2)//
-		{
-			switch(IR_flag)
-			{
-				case 0:break;	
-				case 1:IN1=1;IN2=1;IN3=1;IN4=1;while(P3_2==0);break;
-				case 2:IN1=1;IN2=1;IN3=1;IN4=1;while(P3_2==0);break;		
-				case 3:break;
-				case 4:break;		
-				case 5:IN1=1;IN2=1;IN3=1;IN4=1;while(P3_2==0); break;
-				case 6:break;	
-			}//要进行阻塞操作
-	  }
+			case 2:  // 125
+				if (IR_flag==1||IR_flag==2||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==7) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				break;
+			case 3:  // 135
+				if (IR_flag==1||IR_flag==3||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==7) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				break;
+			case 4:  // 245
+				if (IR_flag==2||IR_flag==5||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==7) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				break;
+			case 5:  // 345
+				if (IR_flag==3||IR_flag==5||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==7) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				break;
+			case 6:  // 126
+				if (IR_flag==2||IR_flag==3||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				break;
+			case 7:  // 136
+				if (IR_flag==2||IR_flag==4||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				break;
+			case 8:  // 246
+				if (IR_flag==3||IR_flag==6||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				break;
+			case 9:  // 346
+				if (IR_flag==4||IR_flag==6||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				break;
+			default: break;
+		}
+	}
 }
 //看能不能结合Modle的条件来分情况执行不同的停车策略
 
