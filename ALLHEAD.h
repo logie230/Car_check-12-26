@@ -11,11 +11,32 @@
 #include "ROUND2.H"
 #include "XUN.H"
 
-sbit L1 = P1^4;
-sbit L0 = P1^3;
-sbit M = P1^2;
-sbit R0 = P1^1;
-sbit R1 = P1^0;
+/*---------------- 灰度传感器 ----------------
+ * 现在换的灰度：扫到黑线输出 0（白线 1）；旧的是 黑=1、白=0。
+ * 这里统一换算成 "1=黑、0=白"，所以 XUN.c / Round2.c / main.c 里所有判断都不用改。
+ * 若换回旧传感器，把 GRAY_BLACK_IS_LOW 改成 0 即可。
+ */
+#define GRAY_BLACK_IS_LOW 1
+
+sbit L1_PIN = P1^4;   // 灰度：最左
+sbit L0_PIN = P1^3;
+sbit M_PIN  = P1^2;
+sbit R0_PIN = P1^1;
+sbit R1_PIN = P1^0;   // 灰度：最右
+
+#if GRAY_BLACK_IS_LOW
+#define L1 (L1_PIN == 0)
+#define L0 (L0_PIN == 0)
+#define M  (M_PIN  == 0)
+#define R0 (R0_PIN == 0)
+#define R1 (R1_PIN == 0)
+#else
+#define L1 (L1_PIN == 1)
+#define L0 (L0_PIN == 1)
+#define M  (M_PIN  == 1)
+#define R0 (R0_PIN == 1)
+#define R1 (R1_PIN == 1)
+#endif
 
 sbit PIN1 = P0^4;
 sbit PIN2 = P0^3;
