@@ -54,7 +54,7 @@ void Servo_Init(void)
 	Servo_Reload(SERVO_PERIOD_TICKS - servo_ticks);   // 先走完一个低电平再出第一个脉冲
 	TF1 = 0;
 	ET1 = 1;
-	PT1 = 1;                           // 高优先级
+	PT1 = 0;                           // 高优先级
 	TR1 = 1;
 	EA = 1;
 }
