@@ -106,7 +106,7 @@ void main()//A点为起点
 //检测编码器状态
 //	PIN1=0;PIN2=0;PIN3=0;PIN4=0;//手动设置//第二圈第一种可能
 	Modle=Modle_Init(PIN1,PIN2,PIN3,PIN4);//初始化模式
-	Servo_Init();		// 启动舵机 PWM（Timer1，默认 90°）
+			 // 启动舵机 PWM（Timer1，默认 90°）
 //	Int1_Init();
 	Timer0Init();
 	flag1=0;
@@ -122,12 +122,15 @@ void main()//A点为起点
 		while(Modle==0)//A点为起点
 		{
 
-					if ((L1==0&&L0==0&&M==0&&R1==1)||(L1==0&&L0==0&&M==0&&R0==1&&R1==1))
+					if (((L1==0&&L0==0&&M==0&&R1==1)||(L1==0&&L0==0&&M==0&&R0==1&&R1==1))&&test==2)
 					{
 						_nop_();_nop_();_nop_();_nop_();_nop_();
-					if ((L1==0&&L0==0&&M==0&&R1==1)||(L1==0&&L0==0&&M==0&&R0==1&&R1==1))
+					if (((L1==0&&L0==0&&M==0&&R1==1)||(L1==0&&L0==0&&M==0&&R0==1&&R1==1))&&test==2)
 					{
+						test=3;
 						Status=0;
+						Motor(6,6);
+						Delay(1);		
 						Motor(0,0);
 						Delay(5);						
 						Motor(-5,6);
@@ -142,6 +145,8 @@ void main()//A点为起点
 					if (((L1==1&&M==0&&R0==0&&R1==0)||(L1==1&&L0==1&&M==0&&R0==0&&R1==0))&&test==1)
 					{
 						Status=1;
+						Motor(6,6);
+						Delay(1);	
 						Motor(0,0);
 						Delay(5);						
 						Motor(6,-5);
@@ -160,8 +165,8 @@ void main()//A点为起点
 						switch(flag1)//从A点出发，遇到第一个黑线的时候左转，然后遇到第二次黑线的时候右转，遇到第三次黑线的时候右转
 						{
 							case 0:break;
-							case 1:Status=0;Motor(0,0);Delay(5);Motor(-5,8);while(M==1);Motor(0,0);break;
-							case 2:Status=1;Motor(0,0);Delay(5);Motor(8,-5);while(M==1);Motor(0,0);break;
+							case 1:test=2;Status=0;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(-5,8);while(L1==0||L0==0||M==0||R0==0||R1==0);Motor(0,0);break;
+							case 2:Status=1;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(8,-5);while(L1==0||L0==0||M==0||R0==0||R1==0);Motor(0,0);break;
 							case 3:Delay(2);break;
 //						case 3:while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);break;
 							case 4:IN1=1;IN2=1;IN3=1;IN4=1;while(1);
@@ -182,6 +187,8 @@ void main()//A点为起点
 					{	
 						test2=0;
 						Status=0;
+						Motor(6,6);
+Delay(2);		
 						Motor(0,0);
 						Delay(5);						
 						Motor(-5,6);
@@ -193,13 +200,15 @@ void main()//A点为起点
 
 					}
 				}
-					if ((L1==1&&L0==1&&M==0&&R0==0&&R1==0)&&test3==1)
+					if (((L1==1&&L0==0&&M==0&&R0==0&&R1==0)||(L1==1&&L0==1&&M==0&&R0==0&&R1==0))&&test3==1)
 					{//有点bug2026年11月29日
 						_nop_();_nop_();_nop_();_nop_();_nop_();_nop_();_nop_();_nop_();
 
-						if ((L1==1&&L0==1&&M==0&&R0==0&&R1==0)&&test3==1)
+						if (((L1==1&&L0==0&&M==0&&R0==0&&R1==0)||(L1==1&&L0==1&&M==0&&R0==0&&R1==0))&test3==1)
 						{
 							Status=1;
+						Motor(6,6);
+					Delay(1);									
 						Motor(0,0);
 						Delay(5);					
 					  Motor(6,-5);
@@ -219,8 +228,8 @@ void main()//A点为起点
 						switch(flag1)//从A点出发，遇到第一个黑线的时候左转，然后遇到第二次黑线的时候右转，遇到第三次黑线的时候右转
 						{
 							case 0:break;
-							case 1:Status=1;Motor(0,0);Delay(5);Motor(8,-5);while(M==1);test3=1;break;
-							case 2:Status=0;Motor(0,0);Delay(5);Motor(-5,8);while(M==1);break;
+							case 1:test3=1;Status=1;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(8,-5);while(L1==0||L0==0||M==0||R0==0||R1==0);test3=1;break;
+							case 2:Status=0;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(-5,8);while(L1==0||L0==0||M==0||R0==0||R1==0);break;
 						  case 3:Delay(2);break;
 							case 4:IN1=1;IN2=1;IN3=1;IN4=1;while(1);
 						}	
@@ -274,44 +283,49 @@ void Int0_Routine(void) interrupt 0
 		 * Modle 3 = 135 : 取球 1,3,6；终点 7
 		 * Modle 4 = 245 : 取球 2,5,6；终点 7
 		 * Modle 5 = 345 : 取球 3,5,6；终点 7
-		 * Modle 6 = 126 : 取球 2,3,8；终点 9   （事件1=开局上中缝扫到6，路过；事件5=右端放球区盒子，路过；事件8=终点前再扫到6才停）
-		 * Modle 7 = 136 : 取球 2,4,8；终点 9
-		 * Modle 8 = 246 : 取球 3,6,8；终点 9   （没抽到1，外圈再经过1时多一个事件7）
-		 * Modle 9 = 346 : 取球 4,6,8；终点 9
+		 * --- 抽到6（新路线）：6 取球后 T 字路口左转 -> 左上直道 -> 左弧 -> 底部东行 -> 经 A -> 右端弧 -> 放球区盒子终点停
+		 * 抽到6 事件：1=6(开局上中缝,路过) 2=1 3=2 4=3 5=放球区盒子(A->D 途中,路过) 6=4 7=1(仅没抽到1时,路过) 8=6(取球停)
+		 * Modle 6 = 126 : 取球 2,3,8；终点 9   （1,2,3 都已取走，回程没有别的盒子）
+		 * Modle 7 = 136 : 取球 2,4,8；终点 10  （回程经过 2 的盒子：事件9，路过不停）
+		 * Modle 8 = 246 : 取球 3,6,8；终点 11  （回程经过 1、3 的盒子：事件9、10，路过不停）
+		 * Modle 9 = 346 : 取球 4,6,8；终点 11  （回程经过 1、2 的盒子：事件9、10，路过不停）
 		 */
 		switch (Modle)
 		{
 			case 2:  // 125
 				if (IR_flag==1||IR_flag==2||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==7) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
 				break;
 			case 3:  // 135
 				if (IR_flag==1||IR_flag==3||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==7) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; Servo_Init();while(1); }
 				break;
 			case 4:  // 245
 				if (IR_flag==2||IR_flag==5||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==7) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1;Servo_Init(); while(1); }
 				break;
 			case 5:  // 345
 				if (IR_flag==3||IR_flag==5||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==7) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1;Servo_Init(); while(1); }
 				break;
+				
+				
+				
 			case 6:  // 126
 				if (IR_flag==2||IR_flag==3||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				if (IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; Servo_Init();while(1); }
 				break;
 			case 7:  // 136
 				if (IR_flag==2||IR_flag==4||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				if (IR_flag==10) { IN1=1;IN2=1;IN3=1;IN4=1; Servo_Init();while(1); }
 				break;
 			case 8:  // 246
 				if (IR_flag==3||IR_flag==6||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				if (IR_flag==11) { IN1=1;IN2=1;IN3=1;IN4=1;Servo_Init(); while(1); }
 				break;
 			case 9:  // 346
 				if (IR_flag==4||IR_flag==6||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				if (IR_flag==11) { IN1=1;IN2=1;IN3=1;IN4=1; Servo_Init();while(1); }
 				break;
 			default: break;
 		}
