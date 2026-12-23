@@ -446,6 +446,11 @@
               <FileType>5</FileType>
               <FilePath>.\XUN.h</FilePath>
             </File>
+            <File>
+              <FileName>servo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\servo.c</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>
