@@ -138,10 +138,10 @@ void main()//A点为起点
 						Delay(1);		
 						Motor(0,0);
 						Delay(5);						
-						Motor(-5,6);
+						Motor(-7,8);
 						while(L1==0||L0==0||M==0||R0==0||R1==0);
 
-						while(L1==1&&L0==1&&M==1&&R0==1&&R1==1);
+
 					}
 					}
 					if (((L1==1&&M==0&&R0==0&&R1==0)||(L1==1&&L0==1&&M==0&&R0==0&&R1==0)||(L1==1&&L0==0&&M==0&&R0==0&&R1==0))&&test==1)
@@ -154,10 +154,10 @@ void main()//A点为起点
 						Delay(1);	
 						Motor(0,0);
 						Delay(5);						
-						Motor(6,-5);
+						Motor(8,-7);
 						while(L1==0||L0==0||M==0||R0==0||R1==0);
 
-						while(L1==1&&L0==1&&M==1&&R0==1&&R1==1);
+
 						test=0;//根据题目所示，只需要右转一次，防止T字路口误右转
 					}
 					}
@@ -170,8 +170,8 @@ void main()//A点为起点
 						switch(flag1)//从A点出发，遇到第一个黑线的时候左转，然后遇到第二次黑线的时候右转，遇到第三次黑线的时候右转
 						{
 							case 0:break;
-							case 1:test=2;Status=0;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(-5,8);while(L1==0||L0==0||M==0||R0==0||R1==0);Motor(0,0);break;
-							case 2:Status=1;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(8,-5);while(L1==0||L0==0||M==0||R0==0||R1==0);Motor(0,0);break;
+							case 1:test=2;Status=0;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(-7,8);while(L1==0||L0==0||M==0||R0==0||R1==0);Motor(0,0);break;
+							case 2:Status=1;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(8,-7);while(L1==0||L0==0||M==0||R0==0||R1==0);Motor(0,0);break;
 							case 3:Delay(2);break;
 //						case 3:while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);break;
 							case 4:IN1=1;IN2=1;IN3=1;IN4=1;while(1);
@@ -196,7 +196,7 @@ void main()//A点为起点
             Delay(2);		
 						Motor(0,0);
 						Delay(5);						
-						Motor(-5,6);
+						Motor(-7,8);
 
 						while((L1==0||L0==0||M==0||R0==0||R1==0)||(L1==1&&L0==1&&M==1&&R0==1&&R1==1)){if(L1==1&&L0==1&&M==1&&R0==1&&R1==1){Delay(3);if(L1==1&&L0==1&&M==1&&R0==1&&R1==1){break;}}}
 
@@ -216,7 +216,7 @@ void main()//A点为起点
 					  Delay(1);									
 						Motor(0,0);
 						Delay(5);					
-					  Motor(6,-5);
+					  Motor(8,-7);
 
 						while((L1==0||L0==0||M==0||R0==0||R1==0)||(L1==1&&L0==1&&M==1&&R0==1&&R1==1)){if(L1==1&&L0==1&&M==1&&R0==1&&R1==1){Delay(3);if(L1==1&&L0==1&&M==1&&R0==1&&R1==1){break;}}}
 						while(L1==1&&L0==1&&M==1&&R0==1&&R1==1);                                         
@@ -233,8 +233,8 @@ void main()//A点为起点
 						switch(flag1)//从A点出发，遇到第一个黑线的时候左转，然后遇到第二次黑线的时候右转，遇到第三次黑线的时候右转
 						{
 							case 0:break;
-							case 1:test3=1;Status=1;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(8,-5);while(L1==0||L0==0||M==0||R0==0||R1==0);test3=1;break;
-							case 2:Status=0;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(-5,8);while(L1==0||L0==0||M==0||R0==0||R1==0);break;
+							case 1:test3=1;Status=1;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(8,-7);while(L1==0||L0==0||M==0||R0==0||R1==0);test3=1;break;
+							case 2:Status=0;Motor(6,6);while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);Motor(0,0);Delay(5);Motor(-7,8);while(L1==0||L0==0||M==0||R0==0||R1==0);break;
 						  case 3:Delay(2);break;
 							case 4:IN1=1;IN2=1;IN3=1;IN4=1;while(1);
 						}	
