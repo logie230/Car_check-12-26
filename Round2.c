@@ -3,9 +3,27 @@
 
 */
 #include "ALLHEAD.H"
-extern volatile int Modle,flag1,avoid=0;
+extern volatile int Duty,Modle,flag1,avoid=0;
 extern volatile int IR_flag;
-extern Status;
+extern DB,Status;
+void self_check(void)//自检程序，让测试舵机是否正常，并让其归位
+{
+	ET0=0;
+	Timer1Init();
+	Delay(500);
+	Duty =6;
+	Delay(500);
+	Duty =11;
+	Delay(500);
+	Duty =13;
+	Delay(500);
+	Duty =15;
+	Delay(500);
+	Duty =6;
+		Delay(1000);
+  ET1=0;
+	ET0=1;
+}
 void Int0_Init_edgedown(void)//红外
 {
 	IT0=1;//下降沿触发外部中断
@@ -21,6 +39,7 @@ void Round2(void)
 //	IT0=1;
 	avoid =0;
 	IR_flag=0;	// 从 0 开始计：第 1 个事件 IR_flag=1（Int0 里先自加再判）
+	self_check();
 	while(Modle>1)
 	{//可以在这里进行第二圈的初始化
 		volatile char test4=0,test5=0;
@@ -30,7 +49,8 @@ void Round2(void)
 /*
 首先在循迹的基础上加入左转直角第一次先屏蔽，第二次再执行			
 */
-					if (((L1==0&&L0==0&&M==0&&R0==0&&R1==1)||(L1==0&&L0==0&&M==0&&R0==1&&R1==1))&&test4==2&&avoid==0)
+
+					if (((L1==0&&L0==0&&M==0&&R0==0&&R1==1)||(L1==0&&L0==0&&M==0&&R0==1&&R1==1))&&test4==2&&avoid==0)//左转
 					{
 						Status=0;
 						Motor(6,6);
@@ -42,9 +62,10 @@ void Round2(void)
 						Motor(-5,6);
 						while(L1==0||L0==0||M==0||R0==0||R1==0);
 						while(L1==1&&L0==1&&M==1&&R0==1&&R1==1);
+						test4++;
 
 					}
-					if (((L1==1&&L0==0&&M==0&&R0==0&&R1==0)||(L1==1&&L0==1&&M==0&&R0==0&&R1==0))&&test4==0&&avoid==0)
+					if (((L1==1&&L0==0&&M==0&&R0==0&&R1==0)||(L1==1&&L0==1&&M==0&&R0==0&&R1==0))&&test4==0&&avoid==0)//右转
 					{
 						Status=1;
 						Motor(6,6);
@@ -69,7 +90,7 @@ void Round2(void)
 							case 1:Status=0;Motor(6,6);Delay(1);	while(L1==0&&L0==0&&M==0&&R0==0&&R1==0); Motor(0,0);Delay(5);Motor(-5,6);while(L1==0||L0==0||M==0||R0==0||R1==0);Motor(0,0);break;
 							case 2:avoid=1;Motor(7,7);Delay(3);break;
 //						case 3:while(L1==0&&L0==0&&M==0&&R0==0&&R1==0);break;
-							case 3:avoid=0;Motor(7,7);Delay(3);test4=2;break;
+							case 3:avoid=0;test4=2;Motor(7,7);Delay(3);break;
 							case 4:Status=0;Motor(6,6);Delay(1);	while(L1==0&&L0==0&&M==0&&R0==0&&R1==0); Motor(0,0);Delay(5);Motor(-5,6);while(L1==0||L0==0||M==0||R0==0||R1==0);Motor(0,0);avoid=1;break;			
 							case 5:Motor(7,7);Delay(2);break;		
 						}
@@ -85,7 +106,6 @@ void Round2(void)
 		
 			while(Modle==6||Modle==7||Modle==8||Modle==9)//抽到6点的路线
 		{
-
 			while(1)
 			{			
 				if(L1==0&&L0==0&&M==0&&R0==0&&R1==0)

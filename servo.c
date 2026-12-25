@@ -1,6 +1,6 @@
 //#include <REGX52.H>
 //sbit SERVO = P0^7;
-//volatile int Count=0,Duty=15,ct;
+//volatile int Count=0,Duty=5,ct=0;
 //void Timer1Init(void)		//100微秒@11.0592MHz
 //{
 
@@ -27,16 +27,23 @@
 //		{
 //			while(P3_1==0);
 //			ct++;
-//			ct%=2;
+//			ct%=4;
 //			if (ct==0)
-//			{
-//					Duty =25;
-//			}
-//			if (ct==1)
 //			{
 //					Duty =5;
 //			}
-
+//			if (ct==1)
+//			{
+//					Duty =11;
+//			}
+//				if (ct==2)
+//			{
+//					Duty =13;
+//			}
+//				if (ct==3)
+//			{
+//					Duty =15;
+//			}
 //		}
 //	}
 

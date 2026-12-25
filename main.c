@@ -8,7 +8,7 @@
 实现红外避障
 */
 volatile int Count0,Count1,flag1,test=1/*黑线扫描次数标志位*/,test2=1,test3,IR_flag;
-volatile int Modle,Status;//模式切换
+volatile int DB=0;Modle,Status;//模式切换
 volatile int DutyR,DutyL;
 //volatile int PIN1,PIN2,PIN3,PIN4;//拨码开关四个脚的状态，第一位选择第几圈，二到三位选择状态*（第一位0时是第一圈，第一位1时是第三圈）
 /*
@@ -48,6 +48,8 @@ int Modle_Init(int p1,int p2,int p3,int p4)//初始化模式设定
 	{
 			Modle_init=5;
 	}
+	
+	
 	else if (p1==1&&p2==1&&p3==0&&p4==0)
 	{
 			Modle_init=6;
@@ -64,6 +66,8 @@ int Modle_Init(int p1,int p2,int p3,int p4)//初始化模式设定
 	{
 			Modle_init=9;
 	}
+	
+	
 	else 
 	{
 	    Modle_init=999;IN1=1;IN2=1;IN3=1;IN4=1;while(1);
@@ -100,6 +104,7 @@ void Int0_Init_low(void)//红外
 /*----------------------------主函数--------------------------------------*/
 void main()//A点为起点
 {
+	ET1=0;
 	P0_0=0;
 	P1=0xff;//高阻状态输入
 	Delay(5);
@@ -107,7 +112,7 @@ void main()//A点为起点
 //	PIN1=0;PIN2=0;PIN3=0;PIN4=0;//手动设置//第二圈第一种可能
 	Modle=Modle_Init(PIN1,PIN2,PIN3,PIN4);//初始化模式
 			 // 启动舵机 PWM（Timer1，默认 90°）
-//	Int1_Init();
+
 	Timer0Init();
 	flag1=0;
 
@@ -188,7 +193,7 @@ void main()//A点为起点
 						test2=0;
 						Status=0;
 						Motor(6,6);
-Delay(2);		
+            Delay(2);		
 						Motor(0,0);
 						Delay(5);						
 						Motor(-5,6);
@@ -296,38 +301,38 @@ void Int0_Routine(void) interrupt 0
 		{
 			case 2:  // 125
 				if (IR_flag==1||IR_flag==2||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(1); }
+				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1;ET0=0;Timer1Init();DB=1;  }
 				break;
 			case 3:  // 135
 				if (IR_flag==1||IR_flag==3||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; Servo_Init();while(1); }
+				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; ET0=0;Timer1Init();DB=1; }
 				break;
 			case 4:  // 245
 				if (IR_flag==2||IR_flag==5||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1;Servo_Init(); while(1); }
+				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1;ET0=0;Timer1Init(); DB=1; }
 				break;
 			case 5:  // 345
 				if (IR_flag==3||IR_flag==5||IR_flag==6) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1;Servo_Init(); while(1); }
+				if (IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1;ET0=0;Timer1Init();DB=1; }
 				break;
 				
 				
 				
 			case 6:  // 126
-				if (IR_flag==2||IR_flag==3||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==12) { IN1=1;IN2=1;IN3=1;IN4=1; Servo_Init();while(1); }
+				if (IR_flag==2||IR_flag==3||IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==13) { IN1=1;IN2=1;IN3=1;IN4=1;ET0=0; Timer1Init();DB=1;  }
 				break;
 			case 7:  // 136
-				if (IR_flag==2||IR_flag==4||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==12) { IN1=1;IN2=1;IN3=1;IN4=1; Servo_Init();while(1); }
+				if (IR_flag==2||IR_flag==4||IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==13) { IN1=1;IN2=1;IN3=1;IN4=1; ET0=0;Timer1Init(); DB=1; }
 				break;
 			case 8:  // 246
-				if (IR_flag==3||IR_flag==6||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==12) { IN1=1;IN2=1;IN3=1;IN4=1;Servo_Init(); while(1); }
+				if (IR_flag==3||IR_flag==6||IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==13) { IN1=1;IN2=1;IN3=1;IN4=1;ET0=0;Timer1Init(); DB=1; }
 				break;
 			case 9:  // 346
-				if (IR_flag==4||IR_flag==6||IR_flag==8) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
-				if (IR_flag==12) { IN1=1;IN2=1;IN3=1;IN4=1; Servo_Init();while(1); }
+				if (IR_flag==4||IR_flag==6||IR_flag==9) { IN1=1;IN2=1;IN3=1;IN4=1; while(P3_2==0); }
+				if (IR_flag==13) { IN1=1;IN2=1;IN3=1;IN4=1;ET0=0; Timer1Init();DB=1; }
 				break;
 			default: break;
 		}

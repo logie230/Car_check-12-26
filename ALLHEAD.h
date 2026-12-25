@@ -35,7 +35,7 @@ sbit IN4 = P2^3;
 sbit ENA = P2^6;//左轮
 sbit ENB = P2^7;//右轮
 
-sbit SERVO = P1^7;//舵机信号（按实际接线改；Timer1 输出 20ms 周期 PWM）
+sbit SERVO = P0^7;
 
 
 #endif
